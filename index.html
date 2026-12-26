@@ -119,7 +119,6 @@
     let aktTag = 1;
     let initialLoaded = false;
 
-    // 28 Tagesfelder aufbauen
     const grid = document.getElementById("daysGrid");
     for (let i = 1; i <= 28; i++) {
       grid.innerHTML += `
@@ -240,7 +239,6 @@
           document.getElementById("inpOrt").value = d.ort || "";
           document.getElementById("inpBem").value = d.bem || "";
 
-          // Eingabefelder nur aktualisieren, wenn Benutzer gerade nicht tippt
           const activeTag = document.activeElement ? document.activeElement.tagName : "";
           if (!initialLoaded || activeTag !== "INPUT") {
             document.getElementById("inpTage").value = d.tage;
@@ -282,7 +280,6 @@
       showToast("Alle Einstellungen an Steuerung gesendet!");
     }
 
-    // Gespeicherte Login-Daten beim Laden wiederherstellen
     window.addEventListener("DOMContentLoaded", () => {
       const h = localStorage.getItem("emqx_host");
       const u = localStorage.getItem("emqx_user");
