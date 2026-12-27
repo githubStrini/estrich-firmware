@@ -131,6 +131,7 @@
       <div class="field"><label>Hysterese EIN (&deg;C, z. B. -0.5)</label><input type="number" step="0.1" min="-5.0" max="0.0" id="inpHystEin" value="-0.5"></div>
       <div class="field"><label>Hysterese AUS (&deg;C, z. B. -0.1)</label><input type="number" step="0.1" min="-2.0" max="2.0" id="inpHystAus" value="-0.1"></div>
       <div class="field"><label>Trend-Vorhalt Faktor (0.0 - 5.0)</label><input type="number" step="0.1" min="0.0" max="5.0" id="inpVorhalt" value="1.0"></div>
+      <div class="field"><label>Sch&uuml;tz-Schutzzeit (0 - 120 Sek.)</label><input type="number" min="0" max="120" id="inpSchutz" value="30"></div>
     </div>
 
     <h2>Temperaturkurve (Soll-Vorlauf in &deg;C)</h2>
@@ -184,7 +185,7 @@
       b.innerHTML = "&#128190; Programm- &amp; Temperaturwerte an Steuerung senden";
     }
 
-    document.querySelectorAll("#inpTage, #inpStunden, #inpHystEin, #inpHystAus, #inpVorhalt, #daysGrid input").forEach(el => {
+    document.querySelectorAll("#inpTage, #inpStunden, #inpHystEin, #inpHystAus, #inpVorhalt, #inpSchutz, #daysGrid input").forEach(el => {
       el.addEventListener("input", markDirty);
       el.addEventListener("change", markDirty);
     });
@@ -312,6 +313,7 @@
             document.getElementById("inpHystEin").value = hEin.toFixed(1);
             document.getElementById("inpHystAus").value = hAus.toFixed(1);
             document.getElementById("inpVorhalt").value = vorh.toFixed(1);
+            document.getElementById("inpSchutz").value = (d.schutz !== undefined) ? d.schutz : 30;
             if (Array.isArray(d.temps) && d.temps.length === 28) {
               for (let i = 0; i < 28; i++) {
                 document.getElementById("t" + (i + 1)).value = Number(d.temps[i]).toFixed(1);
@@ -474,7 +476,9 @@
       const hystEin = document.getElementById("inpHystEin").value;
       const hystAus = document.getElementById("inpHystAus").value;
       const vorhalt = document.getElementById("inpVorhalt").value;
-      client.publish(CMD_TOPIC, `SET_CFG:${tage}:${stunden}:${hystEin}:${hystAus}:${vorhalt}`);
+      const schutz = document.getElementById("inpSchutz").value;
+      client.publish(CMD_TOPIC, `SET_CFG:${tage}:${stunden}:${hystEin}:${hystAus}:${vorhalt}:${schutz}`);
+
 
       for (let i = 1; i <= 28; i++) {
         const val = document.getElementById("t" + i).value;
