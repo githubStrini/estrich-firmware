@@ -11,7 +11,7 @@
     .header-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
     h1 { margin: 0; font-size: 24px; color: #0f172a; }
     .ver { font-size: 13px; background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 5px; vertical-align: middle; }
-    .brand-logo { height: 54px; width: auto; border-radius: 8px; flex-shrink: 0; }
+    .brand-badge { background: #0f172a; color: #fff; font-weight: bold; letter-spacing: 1.5px; padding: 6px 12px; border-radius: 6px; font-size: 14px; flex-shrink: 0; }
     .sub { background: #e2e8f0; padding: 8px 12px; border-radius: 6px; font-size: 13px; color: #334155; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .conn-ok { color: #16a34a; font-weight: bold; }
     .conn-err { color: #dc2626; font-weight: bold; }
@@ -25,10 +25,10 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-start { background: #16a34a; } .btn-stop { background: #dc2626; } .btn-reset { background: #d97706; } .btn-save { background: #2563eb; width: 100%; font-size: 16px; padding: 14px; margin-top: 15px; } .btn-login { background: #0f172a; padding: 8px 14px; font-size: 13px; }
     h2 { font-size: 17px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-top: 22px; color: #1e293b; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 15px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 15px; }
     .field label { display: block; font-size: 12px; font-weight: bold; color: #475469; margin-bottom: 4px; }
     .field input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 14px; }
-    .field input[readonly] { background: #f1f5f9; color: #475569; }
+    .field input[readonly] { background: #f1f5f9; color: #475469; }
     .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 12px; font-weight: bold; }
     .leg-akt { background: #dcfce7; border: 1px solid #16a34a; color: #166534; padding: 4px 10px; border-radius: 5px; }
     .leg-plan { background: #dbeafe; border: 1px solid #2563eb; color: #1e40af; padding: 4px 10px; border-radius: 5px; }
@@ -42,24 +42,25 @@
     .day-box input { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #94a3b8; border-radius: 4px; font-size: 14px; background: #fff; }
     .login-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 15px; margin-bottom: 18px; }
     .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .unsaved-bar { display: none; background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; padding: 10px 14px; border-radius: 6px; font-weight: bold; margin-top: 15px; margin-bottom: 10px; font-size: 14px; }
+    .btn-save.dirty { background: #ea580c; animation: pulse 1.5s infinite; } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header-bar">
-      <h1>Estrich-Ausheizsteuerung <span class="ver">Cloud-Fernzugriff</span></h1>
-      <img class="brand-logo" src="data:image/png;base64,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" alt="STRINI">
+      <h1>Estrich-Ausheizsteuerung <span class="ver">Cloud v2.3 PD-Trend</span></h1>
+      <div class="brand-badge">STRINI</div>
     </div>
     <div class="sub">
       <div>EMQX-Cloud: <span id="mqttState" class="conn-err">Nicht verbunden</span> | Baustellen-IP: <span id="devIp">-</span> | SD-Karte: <span id="devSd">-</span></div>
       <div>Letztes Update: <span id="lastSeen">-</span></div>
     </div>
 
-    <!-- Zugangsdaten für den EMQX-Benutzer "app" -->
     <div class="login-box" id="loginPanel">
       <div style="font-weight:bold; margin-bottom:10px; font-size:14px;">EMQX Cloud Anmeldung (Benutzer: <code>app</code>)</div>
       <div class="grid-form" style="margin-bottom:0;">
-        <div class="field"><label>Broker-Adresse</label><input type="text" id="cfgHost" value="r46b50eb.aka.eu-central-1.emqxsl.com"></div>
+        <div class="field"><label>Broker-Adresse</label><input type="text" id="cfgHost" value="https://emqxsl.com"></div>
         <div class="field"><label>Benutzername</label><input type="text" id="cfgUser" value="app"></div>
         <div class="field"><label>Passwort</label><input type="password" id="cfgPass" placeholder="Passwort für 'app' eingeben"></div>
         <div class="field" style="display:flex; align-items:flex-end;">
@@ -78,9 +79,9 @@
     </div>
 
     <div class="btns">
-      <button class="btn btn-start" id="btnStart" disabled onclick="sendCmd('START')">▶ Programm Starten</button>
-      <button class="btn btn-stop" id="btnStop" disabled onclick="sendCmd('STOP')">❚❚ Programm Stoppen</button>
-      <button class="btn btn-reset" id="btnReset" disabled onclick="if(confirm('Wirklich auf Tag 1 zuruecksetzen?')) sendCmd('RESET')">↺ Auf Tag 1 zur&uuml;cksetzen</button>
+      <button class="btn btn-start" id="btnStart" disabled onclick="sendCmd('START')">&#9654; Programm Starten</button>
+      <button class="btn btn-stop" id="btnStop" disabled onclick="sendCmd('STOP')">&#10074;&#10074; Programm Stoppen</button>
+      <button class="btn btn-reset" id="btnReset" disabled onclick="if(confirm('Wirklich auf Tag 1 zuruecksetzen?')) sendCmd('RESET')">&#8634; Auf Tag 1 zur&uuml;cksetzen</button>
     </div>
 
     <h2>Aktuelle Baustellendaten (von Steuerung)</h2>
@@ -91,13 +92,15 @@
       <div class="field"><label>Estrichart / Bemerkung</label><input type="text" id="inpBem" readonly></div>
     </div>
 
-    <h2>Programm- &amp; Regeleinstellungen (Fernsteuerung)</h2>
+    <div id="unsavedWarn" class="unsaved-bar">&#9888; Ungespeicherte &Auml;nderungen! Bitte unten an Steuerung senden (oder <a href="#" onclick="saveRemoteSettings();return false;" style="color:#92400e;text-decoration:underline;">hier direkt senden</a>).</div>
+    <h2>Programm- &amp; Heizpatronen-Regelung (Fernsteuerung)</h2>
     <div class="grid-form">
       <div class="field"><label>Ausheizdauer (1 - 28 Tage)</label><input type="number" id="inpTage" min="1" max="28" value="21" oninput="updateDayColors()"></div>
       <div class="field"><label>Stunden pro Tag (1 - 24 Std.)</label><input type="number" id="inpStunden" min="1" max="24" value="24"></div>
-      <div class="field"><label>Hysterese (&plusmn; &deg;C, z. B. 0.3)</label><input type="number" step="0.1" min="0.1" max="5.0" id="inpHyst" value="0.3"></div>
+      <div class="field"><label>Hysterese EIN (&deg;C, z. B. -0.5)</label><input type="number" step="0.1" min="-5.0" max="0.0" id="inpHystEin" value="-0.5"></div>
+      <div class="field"><label>Hysterese AUS (&deg;C, z. B. -0.1)</label><input type="number" step="0.1" min="-2.0" max="2.0" id="inpHystAus" value="-0.1"></div>
+      <div class="field"><label>Trend-Vorhalt Faktor (0.0 - 5.0)</label><input type="number" step="0.1" min="0.0" max="5.0" id="inpVorhalt" value="1.0"></div>
     </div>
-
     <h2>Temperaturkurve (Soll-Vorlauf in &deg;C)</h2>
     <div class="legend">
       <span class="leg-akt">Gr&uuml;n = Aktueller Tag (<span id="legAkt">1</span>)</span>
@@ -107,7 +110,7 @@
 
     <div class="days-grid" id="daysGrid"></div>
 
-    <button class="btn btn-save" id="btnSave" disabled onclick="saveRemoteSettings()">💾 Programm- &amp; Temperaturwerte an Steuerung senden</button>
+    <button class="btn btn-save" id="btnSave" disabled onclick="saveRemoteSettings()">&#128190; Programm- &amp; Temperaturwerte an Steuerung senden</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -118,6 +121,7 @@
     let client = null;
     let aktTag = 1;
     let initialLoaded = false;
+    let hatUngespeichert = false;
 
     const grid = document.getElementById("daysGrid");
     for (let i = 1; i <= 28; i++) {
@@ -127,6 +131,29 @@
           <input type="number" step="0.5" min="10" max="70" id="t${i}" value="25.0">
         </div>`;
     }
+
+    function markDirty() {
+      if (!hatUngespeichert) {
+        hatUngespeichert = true;
+        document.getElementById("unsavedWarn").style.display = "block";
+        const b = document.getElementById("btnSave");
+        b.classList.add("dirty");
+        b.innerHTML = "&#9888; Ungespeicherte &Auml;nderungen jetzt an Steuerung senden!";
+      }
+    }
+
+    function clearDirty() {
+      hatUngespeichert = false;
+      document.getElementById("unsavedWarn").style.display = "none";
+      const b = document.getElementById("btnSave");
+      b.classList.remove("dirty");
+      b.innerHTML = "&#128190; Programm- &amp; Temperaturwerte an Steuerung senden";
+    }
+
+    document.querySelectorAll("#inpTage, #inpStunden, #inpHystEin, #inpHystAus, #inpVorhalt, #daysGrid input").forEach(el => {
+      el.addEventListener("input", markDirty);
+      el.addEventListener("change", markDirty);
+    });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -217,7 +244,12 @@
 
           document.getElementById("valTag").innerText = `Tag ${d.tag} / ${d.tage}`;
           document.getElementById("lblRest").innerText = `Restzeit Tag ${d.tag}`;
-          document.getElementById("lblSoll").innerHTML = `Soll-Vorlauf (&plusmn;${Number(d.hyst).toFixed(1)} &deg;C)`;
+
+          const hEin = (d.hystEin !== undefined) ? Number(d.hystEin) : -0.5;
+          const hAus = (d.hystAus !== undefined) ? Number(d.hystAus) : -0.1;
+          const vorh = (d.vorhalt !== undefined) ? Number(d.vorhalt) : 1.0;
+
+          document.getElementById("lblSoll").innerHTML = `Soll-Vorlauf (${hEin.toFixed(1)}/${hAus.toFixed(1)} &deg;C)`;
           document.getElementById("valSoll").innerHTML = `${Number(d.soll).toFixed(1)} &deg;C`;
 
           const istEl = document.getElementById("valIst");
@@ -240,10 +272,12 @@
           document.getElementById("inpBem").value = d.bem || "";
 
           const activeTag = document.activeElement ? document.activeElement.tagName : "";
-          if (!initialLoaded || activeTag !== "INPUT") {
+          if (!hatUngespeichert && (!initialLoaded || activeTag !== "INPUT")) {
             document.getElementById("inpTage").value = d.tage;
             document.getElementById("inpStunden").value = d.stunden;
-            document.getElementById("inpHyst").value = Number(d.hyst).toFixed(1);
+            document.getElementById("inpHystEin").value = hEin.toFixed(1);
+            document.getElementById("inpHystAus").value = hAus.toFixed(1);
+            document.getElementById("inpVorhalt").value = vorh.toFixed(1);
             if (Array.isArray(d.temps) && d.temps.length === 28) {
               for (let i = 0; i < 28; i++) {
                 document.getElementById("t" + (i + 1)).value = Number(d.temps[i]).toFixed(1);
@@ -270,14 +304,17 @@
       if (!client || !client.connected) return;
       const tage = document.getElementById("inpTage").value;
       const stunden = document.getElementById("inpStunden").value;
-      const hyst = document.getElementById("inpHyst").value;
-      client.publish(CMD_TOPIC, `SET_CFG:${tage}:${stunden}:${hyst}`);
+      const hystEin = document.getElementById("inpHystEin").value;
+      const hystAus = document.getElementById("inpHystAus").value;
+      const vorhalt = document.getElementById("inpVorhalt").value;
+      client.publish(CMD_TOPIC, `SET_CFG:${tage}:${stunden}:${hystEin}:${hystAus}:${vorhalt}`);
 
       for (let i = 1; i <= 28; i++) {
         const val = document.getElementById("t" + i).value;
         client.publish(CMD_TOPIC, `SET_DAY:${i}:${val}`);
       }
       showToast("Alle Einstellungen an Steuerung gesendet!");
+      clearDirty();
     }
 
     window.addEventListener("DOMContentLoaded", () => {
