@@ -78,11 +78,18 @@
       <div class="card"><div class="card-title" id="lblRest">Restzeit Tag</div><div id="valRest" class="card-val">-</div></div>
     </div>
 
-    <div class="btns">
+    <div class="btns" style="margin-bottom: 10px;">
       <button class="btn btn-start" id="btnStart" disabled onclick="sendCmd('START')">&#9654; Programm Starten</button>
       <button class="btn btn-stop" id="btnStop" disabled onclick="sendCmd('STOP')">&#10074;&#10074; Programm Stoppen</button>
       <button class="btn btn-reset" id="btnReset" disabled onclick="if(confirm('Wirklich auf Tag 1 zuruecksetzen?')) sendCmd('RESET')">&#8634; Auf Tag 1 zur&uuml;cksetzen</button>
     </div>
+    <div class="btns">
+      <a href="Kurzanleitung-Schnellstar.pdf" target="_blank" class="btn" style="background:#0284c7; text-decoration:none; display:inline-flex; align-items:center;">&#9889; Schnellstart (PDF)</a>
+      <a href="Kurzanleitung-Temperaturregelung-v2.3.pdf" target="_blank" class="btn" style="background:#0284c7; text-decoration:none; display:inline-flex; align-items:center;">&#128200; Temperaturregelung (PDF)</a>
+      <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-WebAPP.pdf" target="_blank" class="btn" style="background:#475569; text-decoration:none; display:inline-flex; align-items:center;">&#128196; Betriebsanleitung (PDF)</a>
+      <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-v1.0.pdf" target="_blank" class="btn" style="background:#64748b; text-decoration:none; display:inline-flex; align-items:center;">&#128218; Anleitung v1.0 (PDF)</a>
+    </div>
+
 
     <h2>Aktuelle Baustellendaten (von Steuerung)</h2>
     <div class="grid-form">
