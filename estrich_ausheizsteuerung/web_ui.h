@@ -142,7 +142,7 @@ String getHtmlPage() {
     String pdfBase = "https://" + String("githubstrini.github.io/estrich-firmware/");
     html += "<div class='btns'>";
     html += "<a href='" + pdfBase + "Kurzanleitung-Schnellstar.pdf' target='_blank' class='btn btn-sec'>&#9889; Schnellstart (PDF)</a>";
-    html += "<a href='" + pdfBase + "Kurzanleitung-Temperaturregelung-v2.3.pdf' target='_blank' class='btn btn-sec'>&#128200; Temperaturregelung (PDF)</a>";
+    html += "<a href='" + pdfBase + "Kurzanleitung-Temperaturregelung-v2.3-2.pdf' target='_blank' class='btn btn-sec'>&#128200; Temperaturregelung (PDF)</a>";
     html += "<a href='" + pdfBase + "Estrich-Ausheizsteuerung-Betriebsanleitung-WebAPP.pdf' target='_blank' class='btn btn-ota'>&#128196; Betriebsanleitung (PDF)</a>";
     html += "<a href='" + pdfBase + "Estrich-Ausheizsteuerung-Betriebsanleitung-v1.0.pdf' target='_blank' class='btn btn-ota'>&#128218; Anleitung v1.0 (PDF)</a>";
     html += "<a href='" + pdfBase + "' target='_blank' class='btn btn-cloud'>&#9729; Cloud-App &ouml;ffnen</a>";
