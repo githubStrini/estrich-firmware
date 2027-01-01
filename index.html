@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Estrich-Ausheizsteuerung (Fernzugriff)</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    if (typeof mqtt === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"><\/script>');
+    }
+  </script>
   <style>
     body { font-family: Arial, sans-serif; background: #f0f4f8; color: #1e293b; margin: 0; padding: 15px; }
     .container { max-width: 1050px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
@@ -75,7 +80,7 @@
         <div class="field"><label>Benutzername</label><input type="text" id="cfgUser" value="app"></div>
         <div class="field"><label>Passwort</label><input type="password" id="cfgPass" placeholder="Passwort für 'app' eingeben"></div>
         <div class="field" style="display:flex; align-items:flex-end;">
-          <button class="btn btn-login" style="width:100%;" onclick="connectMqtt()">Verbinden &amp; Speichern</button>
+          <button type="button" class="btn btn-login" style="width:100%;" onclick="connectMqtt()">Verbinden &amp; Speichern</button>
         </div>
       </div>
     </div>
@@ -90,15 +95,17 @@
     </div>
 
     <div class="btns" style="margin-bottom: 10px;">
-      <button class="btn btn-start" id="btnStart" disabled onclick="sendCmd('START')">▶ Programm Starten</button>
-      <button class="btn btn-stop" id="btnStop" disabled onclick="sendCmd('STOP')">❚❚ Programm Stoppen</button>
-      <button class="btn btn-reset" id="btnReset" disabled onclick="if(confirm('Wirklich auf Tag 1 zuruecksetzen?')) sendCmd('RESET')">↺ Auf Tag 1 zur&uuml;cksetzen</button>
+      <button type="button" class="btn btn-start" id="btnStart" disabled onclick="sendCmd('START')">▶ Programm Starten</button>
+      <button type="button" class="btn btn-stop" id="btnStop" disabled onclick="sendCmd('STOP')">❚❚ Programm Stoppen</button>
+      <button type="button" class="btn btn-reset" id="btnReset" disabled onclick="if(confirm('Wirklich auf Tag 1 zuruecksetzen?')) sendCmd('RESET')">↺ Auf Tag 1 zur&uuml;cksetzen</button>
     </div>
     <div class="btns">
       <a href="Kurzanleitung-Schnellstar.pdf" target="_blank" class="btn" style="background:#0284c7; text-decoration:none; display:inline-flex; align-items:center;">⚡ Schnellstart (PDF)</a>
       <a href="Kurzanleitung-Temperaturregelung-v2.3-2.pdf" target="_blank" class="btn" style="background:#0284c7; text-decoration:none; display:inline-flex; align-items:center;">📈 Temperaturregelung (PDF)</a>
       <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-WebAPP.pdf" target="_blank" class="btn" style="background:#475569; text-decoration:none; display:inline-flex; align-items:center;">📄 Betriebsanleitung (PDF)</a>
       <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-v1.0.pdf" target="_blank" class="btn" style="background:#64748b; text-decoration:none; display:inline-flex; align-items:center;">📚 Anleitung v1.0 (PDF)</a>
+      <a href="Technische_Beschreibung_Estrich_Ausheizsteuerung.pdf" download class="btn" style="background:#0f766e; text-decoration:none; display:inline-flex; align-items:center;">📋 Technische Beschreibung (PDF)</a>
+      <a href="index.html" download="index.html" class="btn" style="background:#334155; text-decoration:none; display:inline-flex; align-items:center;">🌐 WebApp (index.html)</a>
     </div>
 
     <h2>Live-Verlauf: Jede &Auml;nderung der Ist-Vorlauftemperatur (Browser-Speicher)</h2>
@@ -163,7 +170,7 @@
 
     <div class="days-grid" id="daysGrid"></div>
 
-    <button class="btn btn-save" id="btnSave" disabled onclick="saveRemoteSettings()">💾 Programm- &amp; Temperaturwerte an Steuerung senden</button>
+    <button type="button" class="btn btn-save" id="btnSave" disabled onclick="saveRemoteSettings()">💾 Programm- &amp; Temperaturwerte an Steuerung senden</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -183,7 +190,6 @@
     let espChartMap = null;
     let liveHistory = [];
 
-    // Gespeicherten Live-Verlauf beim Start laden
     try {
       const savedLive = localStorage.getItem(LIVE_STORAGE_KEY);
       if (savedLive) liveHistory = JSON.parse(savedLive) || [];
@@ -204,7 +210,6 @@
       const istNum = Number(Number(istVal).toFixed(1));
       const sollNum = (sollVal !== null && sollVal !== undefined && !isNaN(sollVal)) ? Number(Number(sollVal).toFixed(1)) : null;
 
-      // Prüfen, ob sich die Ist-Temperatur im Vergleich zum letzten gespeicherten Wert geändert hat
       if (liveHistory.length > 0) {
         const lastEntry = liveHistory[liveHistory.length - 1];
         if (lastEntry.ist === istNum) {
@@ -260,7 +265,6 @@
       const padL = 48, padR = 20, padT = 20, padB = 30;
       const gw = w - padL - padR, gh = h - padT - padB;
 
-      // Dynamische Skalierung auf +/- 5 °C um den minimalen und maximalen Temperaturwert
       let rawMin = Infinity;
       let rawMax = -Infinity;
       liveHistory.forEach(p => {
@@ -276,7 +280,6 @@
       const maxT = Math.ceil(rawMax + 5);
       const rangeT = Math.max(1, maxT - minT);
 
-      // Sinnvolle Schrittweite für Gitterlinien berechnen (z. B. 1°C, 2°C, 5°C oder 10°C)
       const rawStep = rangeT / 6;
       const stepT = rawStep <= 1 ? 1 : (rawStep <= 2 ? 2 : (rawStep <= 5 ? 5 : 10));
       const firstGridT = Math.ceil(minT / stepT) * stepT;
@@ -295,7 +298,6 @@
       const count = liveHistory.length;
       const stepX = count > 1 ? gw / (count - 1) : 0;
 
-      // Soll-Vorlauf Linie (gestrichelt, blau)
       ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 1.8;
       ctx.setLineDash([4, 4]);
@@ -311,7 +313,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Ist-Vorlauf Linie (durchgezogen, rot)
       ctx.strokeStyle = "#dc2626";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -322,7 +323,6 @@
       });
       ctx.stroke();
 
-      // Messpunkte einzeichnen
       if (count <= 150) {
         ctx.fillStyle = "#dc2626";
         liveHistory.forEach((p, i) => {
@@ -334,7 +334,6 @@
         });
       }
 
-      // Zeitstempel auf X-Achse
       ctx.fillStyle = "#64748b";
       ctx.font = "11px Arial";
       const labelStep = Math.max(1, Math.floor(count / 6));
@@ -449,21 +448,35 @@
     }
 
     function connectMqtt() {
+      const stEl = document.getElementById("mqttState");
+      if (typeof mqtt === "undefined") {
+        stEl.innerText = "Fehler: mqtt.js konnte nicht geladen werden (Internet/Adblocker prüfen)";
+        stEl.className = "conn-err";
+        return;
+      }
+
       const host = document.getElementById("cfgHost").value.trim();
       const username = document.getElementById("cfgUser").value.trim();
       const password = document.getElementById("cfgPass").value;
       if (!host || !username || !password) { alert("Bitte Broker-Adresse, Benutzername ('app') und Passwort eingeben."); return; }
 
-      localStorage.setItem("emqx_host", host);
-      localStorage.setItem("emqx_user", username);
-      localStorage.setItem("emqx_pass", password);
+      try {
+        localStorage.setItem("emqx_host", host);
+        localStorage.setItem("emqx_user", username);
+        localStorage.setItem("emqx_pass", password);
+      } catch (e) {}
+
       if (client) { client.end(true); }
 
-      const stEl = document.getElementById("mqttState");
       stEl.innerText = "Verbinde..."; stEl.className = "conn-err";
 
       const url = `wss://${host}:8084/mqtt`;
-      client = mqtt.connect(url, { username: username, password: password, clientId: "WebApp-Estrich-" + Math.random().toString(16).substr(2, 6), reconnectPeriod: 5000 });
+      try {
+        client = mqtt.connect(url, { username: username, password: password, clientId: "WebApp-Estrich-" + Math.random().toString(16).substr(2, 6), reconnectPeriod: 5000 });
+      } catch (e) {
+        stEl.innerText = "Connect-Fehler: " + e.message;
+        return;
+      }
 
       client.on("connect", () => {
         stEl.innerText = "Verbunden"; stEl.className = "conn-ok";
@@ -474,8 +487,8 @@
         setTimeout(requestEspChart, 600);
       });
 
-      client.on("error", () => { stEl.innerText = "Verbindungsfehler (Zugangsdaten prüfen)"; stEl.className = "conn-err"; setControlsEnabled(false); });
-      client.on("close", () => { stEl.innerText = "Getrennt"; stEl.className = "conn-err"; setControlsEnabled(false); });
+      client.on("error", (err) => { stEl.innerText = "Fehler: " + (err && err.message ? err.message : "Zugangsdaten/Verbindung prüfen"); stEl.className = "conn-err"; setControlsEnabled(false); });
+      client.on("close", () => { if(stEl.innerText === "Verbunden") { stEl.innerText = "Getrennt"; stEl.className = "conn-err"; } setControlsEnabled(false); });
 
       client.on("message", (topic, message) => {
         if (topic === CHART_TOPIC) {
@@ -729,15 +742,17 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadDemoChart();
       drawLiveChart();
-      const h = localStorage.getItem("emqx_host");
-      const u = localStorage.getItem("emqx_user");
-      const p = localStorage.getItem("emqx_pass");
-      if (h) document.getElementById("cfgHost").value = h;
-      if (u) document.getElementById("cfgUser").value = u;
-      if (p) {
-        document.getElementById("cfgPass").value = p;
-        connectMqtt();
-      }
+      try {
+        const h = localStorage.getItem("emqx_host");
+        const u = localStorage.getItem("emqx_user");
+        const p = localStorage.getItem("emqx_pass");
+        if (h && h.includes("emqxsl.com") && !h.startsWith("http")) document.getElementById("cfgHost").value = h;
+        if (u) document.getElementById("cfgUser").value = u;
+        if (p) {
+          document.getElementById("cfgPass").value = p;
+          connectMqtt();
+        }
+      } catch (e) {}
     });
   </script>
 </body>
