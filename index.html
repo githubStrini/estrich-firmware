@@ -99,6 +99,8 @@
       <a href="Kurzanleitung-Temperaturregelung-v2.3-2.pdf" target="_blank" class="btn" style="background:#0284c7; text-decoration:none; display:inline-flex; align-items:center;">📈 Temperaturregelung (PDF)</a>
       <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-WebAPP.pdf" target="_blank" class="btn" style="background:#475569; text-decoration:none; display:inline-flex; align-items:center;">📄 Betriebsanleitung (PDF)</a>
       <a href="Estrich-Ausheizsteuerung-Betriebsanleitung-v1.0.pdf" target="_blank" class="btn" style="background:#64748b; text-decoration:none; display:inline-flex; align-items:center;">📚 Anleitung v1.0 (PDF)</a>
+      <a href="Technische_Beschreibung_Estrich_Ausheizsteuerung.pdf" download class="btn" style="background:#0f766e; text-decoration:none; display:inline-flex; align-items:center;">📋 Technische Beschreibung (PDF)</a>
+      <a href="index.html" download="index.html" class="btn" style="background:#334155; text-decoration:none; display:inline-flex; align-items:center;">🌐 WebApp (index.html)</a>
     </div>
 
     <h2>Live-Verlauf: Jede &Auml;nderung der Ist-Vorlauftemperatur (Browser-Speicher)</h2>
@@ -358,11 +360,13 @@
         alert("Noch keine Daten zum Exportieren vorhanden.");
         return;
       }
-      let csv = "Zeitstempel;Programmtag;Ist-Vorlauf (°C);Soll-Vorlauf (°C)\n";
+      let csv = "Zeitstempel;Programmtag;Ist-Vorlauf (°C);Soll-Vorlauf (°C)
+";
       liveHistory.forEach(p => {
         const istStr = String(p.ist).replace(".", ",");
         const sollStr = p.soll !== null ? String(p.soll).replace(".", ",") : "";
-        csv += `${p.timeStr};${p.tag};${istStr};${sollStr}\n`;
+        csv += `${p.timeStr};${p.tag};${istStr};${sollStr}
+`;
       });
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
